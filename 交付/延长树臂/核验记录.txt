@@ -1,0 +1,48 @@
+BFS checked against the explicit tree-product metric. Each upper search uses two vertex orders.
+Private IDs use 2 + 8*(depth-1) + 4*layer + arm. For contracted tails replace 2 by 1 and use relative depth.
+certify.py  sha256 96f126af6b75ad22b15a32d678f135bc616d112b5c2690ab1ec772acc60b9a56
+windows.py  sha256 17fc775e9a2ee36d2d74f45ec6f632b4ac6c2f2ab3f2a2695c761887c0721c42
+window.c  sha256 01b45b1429085e8db8183893aead187a32f4a75817db13f0aaafd8303ffc54b6
+small_exact.py  sha256 80ee988d5a387781e025c4e37b03903c77c31cee28b11ef70a335acd41eb1129
+check_graph.py  sha256 bb2da7ca5b4931989e57a9563168a8183dfbbbd19ebf2292d24d2cf23bad5746
+Tail  1  edges     40  K= 3  upper nodes 43,38
+  lower 1=1,2=2,5=3,6=3,7=3,8=3
+Tail  2  edges    676  K= 3  upper nodes 255,231
+  lower 1=1,2=2,3=2,4=2,5=3,6=2,7=2,8=2,10=2,11=2,12=2,14=2,15=2,16=2
+Tail  3  edges   2168  K= 4  upper nodes 1132,1106
+  lower 1=1,5=2,18=3,22=4
+Tail  4  edges   4540  K= 5  upper nodes 6511,6275
+  lower 1=1,2=1,3=1,4=1,5=1,6=1,7=1,8=1,9=2,10=1,11=1,12=1,13=1,14=3,15=1,16=1,17=1,18=1,19=1,20=1,21=1,22=1,23=1,24=1,25=1,26=1,27=4,28=1,29=1,30=1,31=5,32=1
+Tail  5  edges   7824  K= 6  upper nodes 32536,32175
+  lower 1=1,5=2,18=3,22=4,33=5,37=6
+Tail  6  edges  12020  K= 7  upper nodes 159698,160978
+  lower 1=1,2=1,3=1,4=1,5=1,6=1,7=1,8=1,9=2,10=1,11=1,12=1,13=1,14=3,15=1,16=1,17=1,18=1,19=1,20=1,21=1,22=1,23=1,24=1,25=1,26=1,27=4,28=1,29=1,30=1,31=5,32=1,33=1,34=1,35=1,36=1,37=1,38=1,39=1,40=1,41=1,42=1,43=1,44=6,45=1,46=1,47=1,48=7
+Tail  7  edges  17128  K= 8  upper nodes 788639,813751
+  lower 1=1,5=2,18=3,22=4,33=5,37=6,50=7,54=8
+Tail  8  edges  23148  K= 8  upper nodes 4852189,4881365
+  lower 1=1,5=2,18=3,22=4,33=5,37=6,50=7,54=8
+Tail  9  edges  30080  K=10  upper nodes 68,61
+  lower 1=1,5=2,18=3,22=4,33=5,37=6,50=7,54=8,67=9,71=10
+Tail 10  edges  37916  K=10  upper nodes 215262,186889
+  lower 1=1,5=2,18=3,22=4,33=5,37=6,50=7,54=8,67=9,71=10
+Tail 11  edges  46672  K=12  upper nodes 68,61
+  lower 1=1,5=2,18=3,22=4,33=5,37=6,50=7,54=8,67=9,71=10,84=11,88=12
+Tail 12  edges  56332  K=12  upper nodes 146087,125005
+  lower 1=1,5=2,18=3,22=4,33=5,37=6,50=7,54=8,67=9,71=10,84=11,88=12
+Tail 13  edges  66904  K=14  upper nodes 68,61
+  lower 1=1,5=2,18=3,22=4,33=5,37=6,50=7,54=8,67=9,71=10,84=11,88=12,99=13,103=14
+Tail 14  edges  78388  K=14  upper nodes 59747,53140
+  lower 1=1,5=2,18=3,22=4,33=5,37=6,50=7,54=8,67=9,71=10,84=11,88=12,99=13,103=14
+32 private marks in X_62. All 29,760 ordered triples passed the two BFS sphere tests.
+K(t) = 2 ceil(t/2) for 7 <= t <= 32. Upper recurrence via widths 7 through 14.
+Full 13  edges  88028  upper=12  nodes 968125,1116831
+  lower=11, private IDs 10,18,38,46,63,72,81,89,95,104, split-at-hub rainbow sets 21
+Full 14  edges 103180  upper=12  nodes 6876913,7855940
+  lower=11, private IDs 10,18,38,46,63,72,81,89,95,104, split-at-hub rainbow sets 21
+Full 15  edges 119608  upper=13  nodes 7870818,9053087
+  lower=12, private IDs 18,26,46,54,71,80,88,97,105,111,119, split-at-hub rainbow sets 23
+Full 16  edges 137272  upper=14  nodes 6261277,7110343
+  lower=13, private IDs 18,26,46,54,71,80,88,97,105,111,119,128, split-at-hub rainbow sets 24
+Full 17  edges 156088  upper=14  nodes 54058986,60551685
+  lower=13, private IDs 18,26,46,54,71,80,88,97,105,111,119,128, split-at-hub rainbow sets 24
+PASS. Exact values for lengths 13 through 17 are 12,12,13,14,14.

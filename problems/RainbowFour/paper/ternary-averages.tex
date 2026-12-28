@@ -1,0 +1,407 @@
+% Standalone source. Run Tectonic, or run XeLaTeX twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=26mm,bottom=26mm,left=27mm,right=27mm,
+            headheight=14pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{accent}{HTML}{086E69}
+\definecolor{ink}{HTML}{192D3D}
+\definecolor{quiet}{HTML}{546773}
+\hypersetup{pdftitle={A finite construction for sets avoiding averages of three integers},pdfauthor={},pdfsubject={Research note},
+            linkcolor=accent,citecolor=accent,urlcolor=accent}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{quiet}\scshape Averages of three integers}
+\fancyhead[R]{\small\color{quiet}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyfoot[C]{\small\color{quiet}\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\small\color{quiet}\thepage}}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{1.2pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\renewcommand{\arraystretch}{1.10}
+\emergencystretch=1.3em
+\widowpenalty=9500
+\clubpenalty=9500
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\articletop}{%
+\thispagestyle{opening}
+\noindent{\small\color{accent}\bfseries RESEARCH NOTE}\hfill
+{\small\color{quiet}\sffamily Working draft \enspace / \enspace 27 December 2026}\par
+\vspace{3pt}\noindent{\color{accent}\rule{\linewidth}{1.05pt}}\par
+\vspace{8pt}\noindent{\fontsize{21}{25}\selectfont\color{ink}\bfseries
+A finite construction for sets\\[2pt]avoiding averages of three integers\par}\vspace{12pt}}
+\newenvironment{summarytext}{\begin{list}{}{\setlength{\leftmargin}{1.5em}%
+   \setlength{\rightmargin}{1.5em}\setlength{\topsep}{0pt}\setlength{\parsep}{0pt}}%
+   \item\relax\small\noindent\textcolor{accent}{\textbf{Abstract.}}\enspace}
+   {\end{list}\vspace{2pt}}
+
+\newcommand{\cart}{\mathbin{\vcenter{\hbox{\setlength{\fboxsep}{0pt}\fbox{\rule{0pt}{.55em}\rule{.55em}{0pt}}}}}}
+\newcommand{\aw}{\operatorname{aw}}
+\newcommand{\Iv}[1]{[#1]_0}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\gcoef}{C_{\!*}}
+\begin{document}
+\articletop
+\begin{summarytext}
+We construct subsets of the first $N$ integers in which a member can
+be the average of three members only if all four entries are equal.
+Repetitions are allowed. With natural logarithms, the lower bound is
+a constant times
+$N(1+\sqrt{\log N})\exp(-\gcoef\sqrt{\log N})$,
+where $\gcoef=2\sqrt{2\log(2500/971)}<2.751$.
+A change of branch multiplies the unused coordinates by $-3$ and
+adds a translation. We control this noninjective map by separating
+the original inputs at a suitable power of three. The density
+certificate consists of four polynomial pieces. The proof uses
+finite grids and has been formalized in Lean.
+\end{summarytext}
+
+\section{The extremal problem}
+Write $\Iv N=\{0,\ldots,N-1\}$, and let $A(N)$ be the largest size of
+a set $S\subseteq\Iv N$ such that
+\begin{equation}\label{eq:ternary}
+  x,y,z,w\in S,\quad x+y+z=3w \quad\Longrightarrow\quad x=y=z=w.
+\end{equation}
+For example, setting $z=w$ rules out three-term progressions.
+Setting $z=y$ also rules out nonconstant solutions to $x+2y=3w$.
+Thus no three members of $S$ can belong to one four-term arithmetic
+progression in the integers, even if the omitted term lies outside
+the interval.
+
+\begin{theorem}\label{thm:avg}
+Let $\theta=\log(2500/971)$ and $\gcoef=2\sqrt{2\theta}$.
+There is an absolute $K>0$ such that, for every $N\ge1$,
+\begin{equation}\label{eq:main}
+ (1+\sqrt{\log N})\,N\exp(-\gcoef\sqrt{\log N})\le K A(N).
+\end{equation}
+In particular, for all sufficiently large $N$,
+$A(N)\ge N\exp(-2.751\sqrt{\log N})$.
+\end{theorem}
+
+A sphere of base-$B$ digit vectors with each digit less than $B/3$
+gives the usual Behrend-type estimate for \eqref{eq:ternary}. Indeed the
+equation lifts coordinatewise without carries, and strict convexity
+of the squared norm excludes nonconstant solutions on a sphere.
+The normalized side length $1/3$ in this argument leads to an
+exponential constant $2\sqrt{2\log 3}=2.9646\ldots$.
+We obtain a rate $971/2500$ in place of $1/3$.
+
+The method builds on torus constructions for ordinary three-term
+progressions by Elsholtz, Hunter, Proske and Sauermann~\cite{EHPS},
+the inductive approach of Elsholtz and Roth~\cite{ER}, and the
+previous-row construction of Gu~\cite{Gu}. In particular, Gu uses
+a change of the unused coordinates to turn a carry into a sum of
+three inputs. We give the corresponding four-input obstruction for
+\eqref{eq:ternary}. We also give a short rational growth certificate
+and a finite transfer that handles the loss of injectivity. We use
+no numerical bounds from those works.
+
+\section{A block on a circle of circumference three}
+Use the circle $\T=\R/3\Z$. Congruences below are modulo $3$ in every
+coordinate. Given $X\in\T^d$ and a state $s\in[0,1]$, start with
+the representative $u\in[0,3)$ of its first coordinate. Require
+\begin{equation}\label{eq:row}
+   0<u<H(s)=\min\{4/3,\,7/10+6s/5\},\qquad
+   |u-1|\ge\eta,\qquad \eta=1/500000.
+\end{equation}
+Record $u$ as the first output. Continue by the following rule, acting
+on \emph{every} unused coordinate $U$ before reading the next one.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Branch & New state $\phi(u)$ & New value of $U$\\
+\midrule
+$u<1$ & $u$ & $U$\\
+$u>1$ & $4-3u$ & $1-3U$\\
+\bottomrule
+\end{tabular}
+\end{center}
+On the last coordinate require in addition $1/4<u<2/3$.
+An input passing all tests is admissible. Its output $a$ is the
+real vector of recorded values. The initial state will usually be
+$1$, but intermediate arguments allow different states.
+
+\begin{lemma}\label{lem:sum}
+For $d\ge1$, four admissible inputs whose initial states sum to one
+cannot have coordinatewise sum congruent to one.
+\end{lemma}
+\begin{proof}
+If they did, the first four recorded values would have sum congruent to
+one, strictly positive and less than
+$4(7/10)+(6/5)\sum_i s_i=4$. Their sum must be one. All four
+branches are low, so the remaining coordinates are unchanged and
+the new states again sum to one. At the last coordinate we obtain
+a contradiction since all four values exceed $1/4$.
+\end{proof}
+
+\begin{lemma}\label{lem:carry}
+If admissible inputs $X,Y,Z,W$ satisfy $X+Y+Z\equiv3W$, their first
+outputs $u,v,w,r$ satisfy $u+v+w=3r$ or $u+v+w=3r+3$.
+\end{lemma}
+\begin{proof}
+The only other possibility is $u+v+w=3r-3$. In that case $r>1$
+and $u+v+w<1$, which cannot happen on the last coordinate.
+The branches are low, low, low and high. The new states sum to
+$u+v+w+4-3r=1$. On every remaining coordinate the four transformed
+inputs sum to $1$ modulo $3$, contradicting Lemma~\ref{lem:sum}.
+\end{proof}
+
+Put $\rho=\eta^2/100$ and $P=9/\rho$. For outputs $a,b$, numbered
+from zero, write
+\[
+ E(a)=\sum_{i<d}\rho^i a_i^2,\qquad
+ D(a,b)=\sum_{i<d}\rho^i(a_i-b_i)^2 .
+\]
+Both quantities lie in $[0,2]$ by the geometric series.
+
+\begin{lemma}\label{lem:energy}
+Under the hypotheses of Lemma~\ref{lem:carry}, let $a,b,c,e$ denote
+the outputs of $X,Y,Z,W$, respectively. Then
+\begin{equation}\label{eq:energy}
+ D(a,b)\le4\{E(a)+E(b)+E(c)-3E(e)\}.
+\end{equation}
+Moreover, for any two admissible inputs $X,Y$, if for some $i<d$ and
+$0<\eps\le1$ one has
+$\abs{3^d(X_i-Y_i)-3k}\ge\eps$ for all $k\in\Z$, then
+\begin{equation}\label{eq:far}
+                 \eps^2\le P^d D(a,b).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $J=u^2+v^2+w^2-3r^2$. By Lemma~\ref{lem:carry},
+$(u-v)^2+(u-w)^2+(v-w)^2\le3J$. If all branches agree, the
+remaining vectors still satisfy the congruence, so induction proves
+\eqref{eq:energy}. If the branches differ and the real equality
+$u+v+w=3r$ holds, at least two of $u,v,w$ differ by $2\eta$ or more.
+If the sum is $3r+3$, then $J\ge3$ by Cauchy--Schwarz.
+In both cases $4J-(u-v)^2\ge J\ge\eta^2$. The remaining coordinates
+can cost at most $(4\cdot3\cdot2+2)\rho=26\rho$, which proves the
+first assertion.
+
+For \eqref{eq:far}, order the coordinates as in the algorithm.
+If $i=0$, use $P\ge9$. If the two first branches differ, the
+right side is at least $4P\eta^2\ge1$. If they agree and $i>0$,
+their remaining differences are unchanged or multiplied by $-3$.
+In either case the hypothesis in dimension $d-1$ holds with
+$\eps/3$. For the unchanged case multiply a putative closer
+difference by three. For the high branch negate it. Induction and
+$P\rho=9$ give \eqref{eq:far}.
+\end{proof}
+
+\section{A four-piece certificate}
+Let $\lambda=2913/2500$ and $c_0=\lambda/3=971/2500$. We construct
+a nondecreasing function $2/5\le f\le1$ on $[0,1]$ with $f(1)=1$
+and
+\begin{equation}\label{eq:certificate}
+  G(H(s))\ge\lambda f(s)+3/200000,\qquad
+  G(h)=\int_0^h f(\phi(u))\,\dd u .
+\end{equation}
+The value of the integrand at the branch point is immaterial.
+Set
+\[
+ t(x)=19/10-18x/5,\quad p=19/36,\quad
+ a=247/648,\quad b=4921/11664.
+\]
+Thus $0<a<b<p<7/10$ and $t(a)=p,\ t(b)=a,\ t(p)=0$.
+Write $k=(6/5)/\lambda$ and $v=(1+k)/4$. Set
+\[
+ f_0(x)=1-v+kx,\quad F_0(x)=(1-v)x+kx^2/2,\quad
+ f_2(x)=1-\frac{F_0(t(x))}{3\lambda}.
+\]
+On $[0,a]$ take $f=f_0$. On $[a,b]$ join $f_0(a)$ to $f_2(b)$ by
+a line segment. On $[b,p]$ take $f=f_2$, and on $[p,1]$ put $f=1$.
+The asserted monotonicity and bounds follow by substitution.
+
+Write $F(x)=\int_0^x f(y)\,\dd y$ and $I=F(1)$. Integrating each
+polynomial gives
+\begin{align*}
+ I&=F_0(a)+(b-a)\frac{f_0(a)+f_2(b)}2+1-b
+      -\frac{(1-v)a^2/2+ka^3/6}{3\lambda(18/5)}\\
+  &=\frac{13620069042690265}{15585105974154624}>
+       \frac{3\lambda}{4}+\frac{3}{200000}.
+\end{align*}
+The two branches give
+\[
+ G(h)=F(\min(h,1))+\frac{I-F(\min(1,4-3h))}{3},\qquad 0\le h\le4/3 .
+\]
+For $s\le a$, both $H(s)$ and $4-3H(s)$ are at least $p$.
+Consequently $G(H(s))=H(s)+I-1$ and \eqref{eq:certificate} follows
+from the formula for $f_0$. For $b\le s\le p$ the left side is
+$(4I-F_0(t(s)))/3$ and the formula for $f_2$ applies. For $s\ge p$
+the left side is $4I/3$. Finally, on $[a,b]$ the left side is
+$(4I-F(t(s)))/3$, a concave function since $F$ is convex.
+The right side is affine there and both endpoints have been checked.
+This proves \eqref{eq:certificate}.
+
+\section{A finite grid and a common translation}
+Fix a prime $q\ge30\,000\,000$ and put $h=3/q\le10^{-7}$. Add to each
+coordinate of an arbitrary input an independent, uniformly chosen
+translation $jh$, $0\le j<q$. Conditional on the preceding coordinates,
+the next input is uniform on a translated grid of the same mesh.
+Indeed each high branch multiplies the grid indices by $-3$, a unit
+modulo $q$. Thus there is exactly one candidate in each cell
+$[z,z+h)$ with $z=jh$.
+
+Use a whole cell if $z>0$, $z+h\le H(s)$ and either $z+h\le1-\eta$
+or $z\ge1+\eta$. Give it weight $f(z)$ in the low case and
+$f(4-3(z+h))$ in the high case. Give other cells weight zero.
+The weight is a lower bound for the next state's value of $f$ on
+a used cell. If the cell weights are $w_j$, then
+\begin{equation}\label{eq:bins}
+ h\sum_{j=0}^{q-1} w_j
+   \ge G(H(s))-2\eta-4h \ge (\lambda+10^{-5})f(s).
+\end{equation}
+For the first inequality integrate on the preceding cell for each
+used low cell and on the following cell for each used high cell,
+truncating at $H(s)$ if needed. Monotonicity bounds these integrals
+by $h w_j$. The low intervals cover from $0$ to
+$\min(1-\eta,H(s))-2h$. The high intervals cover the part from
+$1+\eta+2h$ to $H(s)$ if nonempty. Each side loses length at most
+$\eta+2h$ and the integrand is at most one. The second inequality
+uses \eqref{eq:certificate}.
+
+On the last coordinate all cell indices from $\floor{q/9}$ up to
+but excluding $\floor{q/6}$ work, giving at least $q/25$ choices.
+Put $\sigma=(\lambda+10^{-5})/3$. By backward induction using
+\eqref{eq:bins}, the admissible proportion for $d$ coordinates from
+state $s$ is at least $f(s)\sigma^{d-1}/25$. Fix a positive $d$
+large enough that $(\sigma/c_0)^{d-1}\ge100c_0$. The proportion
+starting at state one is at least $4c_0^d$.
+
+Let $m,R$ be positive integers with $N\le R^{dm}$. Use $m$ blocks of
+$d$ coordinates for each $n\in\Iv N$, initially given by
+\[
+ X_{j,i}(n)=\frac{3n}{3^d R^{jd+i+1}},\quad 0\le j<m,\quad 0\le i<d.
+\]
+Translate as above, using the same translations for every $n$.
+Taking expectations gives a choice for which the integers admitted
+in all blocks form a set $S$ of size at least $N4^m c_0^{dm}$.
+We only used independence between coordinates for each fixed $n$.
+
+For $x\ne y$ choose $0\le l<dm$ with $x-y=R^l r$ and $R\nmid r$.
+This is possible since $0<|x-y|<R^{dm}$. Write $l=jd+i$.
+The original difference in this coordinate, multiplied by $3^d$,
+is $3r/R$, at distance at least $3/R$ from $3\Z$.
+The translation cancels. By \eqref{eq:far} the two outputs in this
+block have $D\ge1/(R^2P^d)$.
+
+Write $E_n$ for the sum of the block energies of $n\in S$.
+Partition $S$ by the value of $\floor{M E_n}$, where $M=12P^d R^2$.
+If $x+y+z=3w$ in a single class with $x\ne y$, all translated inputs
+satisfy the congruence. Summing \eqref{eq:energy} and applying the
+separation bound gives
+\[
+             3\le M(E_x+E_y+E_z-3E_w)<3,
+\]
+where the strict inequality uses the common floor. Permuting the
+summands proves \eqref{eq:ternary} in each class. As $0\le E_n\le2m$,
+we have $N4^m c_0^{dm}\le(2mM+1)A(N)$. Using $4^m\ge(m+1)^2$ gives
+\begin{equation}\label{eq:finite}
+    (m+1)N c_0^{dm}\le(24P^d+1) R^2 A(N).
+\end{equation}
+
+\section{Choice of the parameters}
+\begin{proof}[Proof of Theorem~\ref{thm:avg}]
+Put $s=\sqrt{2\log N/\theta}$,
+$m=\floor{s/d}+1$ and $R=\ceil{\exp(\theta s/2)}$.
+Then $s\le dm\le s+d$, $N\le R^{dm}$,
+$R^2\le4\exp(\theta s)$ and $c_0^{dm}\ge\exp(-\theta(s+d))$.
+Since $\theta<2$, we have $1+\sqrt{\log N}\le d(m+1)$.
+Substitution in \eqref{eq:finite} proves \eqref{eq:main} with
+$K=4d(24P^d+1)\exp(\theta d)$. Finally,
+$\sum_{j=0}^8(946/1000)^j/j!>2500/971$, and
+$8(946/1000)<(2751/1000)^2$, so $\gcoef<2.751$.
+\end{proof}
+
+The factor $1+\sqrt{\log N}$ here comes from the slack in
+\eqref{eq:bins}. The fixed block dimension and hence $K$ may be very
+large. The estimate is intended for the asymptotic regime.
+
+\clearpage
+\section{Rainbow four-term progressions}
+Let $B_4(L)$ be the largest size of a subset of $\Iv L$ meeting
+any four-term progression in $\Z$ in at most two places.
+Equation~\eqref{eq:ternary} implies $A(L)\le B_4(L)$.
+A single private colour per selected point, as used for intervals
+by Butler et al.~\cite{Butler}, also works on the following graph
+once we restrict the selected points to a residue class.
+
+\begin{corollary}
+Let $X_L$ be the Cartesian product of the four-armed tree with $L$
+edges per arm and the two-vertex path. Let $a_L$ be the least number
+of colours forcing, in a surjective colouring, four distinct colours
+in order at equal consecutive graph distances. Then
+$3a_L\ge A(L)+6$. In particular $a_L\ge L e^{-\gcoef\sqrt{\log L}}$
+for all sufficiently large $L$.
+\end{corollary}
+\begin{proof}
+Take a largest residue class modulo three in a set witnessing $A(L)$.
+For each retained $x$ use a private colour at depth $1+x$ on one
+fixed arm and layer. Give all other vertices one common colour.
+A rainbow four-term progression needs at least three marks.
+Three consecutive marks give a three-term progression of depths,
+forbidden by \eqref{eq:ternary}. Otherwise reverse the order if needed
+and write it as marks of depths $i,j$, an unmarked point, then a mark
+of depth $k$. Its step $h=|i-j|$ is divisible by three. A vertex at
+equal distance $h$ from depths $j,k$ must project to their midpoint
+on the same arm. Thus $|j-k|+2t=2h$, where $t$ is zero or one according
+to its layer. Congruence forces $t=0$. The three depths now satisfy
+$2i+k=3j$ or $j+k=2i$, both impossible. The avoiding colouring has
+at least $A(L)/3+1$ colours. Merging colour classes preserves avoidance,
+giving the first assertion. The second follows from \eqref{eq:main}
+since $1+\sqrt{\log L}$ tends to infinity.
+\end{proof}
+
+\subsection*{Verification}
+The accompanying Lean 4.36.0 development proves the theorem and graph
+bound in the namespace \texttt{RainbowFour.Torus}. The main declarations
+are \texttt{average\_bound}, \texttt{graph\_bound} and
+\texttt{eventually\_2751}. The proof treats $F$ as a piecewise polynomial
+primitive, verifies its secant inequalities, and telescopes the grid sums.
+It uses no integration or external numeric certificate.
+An independent rational check expresses the residual in
+\eqref{eq:certificate} in the Bernstein basis on six intervals.
+All eleven coefficients exceed $3/200000$.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{Butler} S.~Butler et al.,
+\href{https://arxiv.org/abs/1404.7232}{Rainbow arithmetic progressions},
+\emph{J. Combin.} \textbf{7} (2016), 595--626. See Proposition 2.9.
+\bibitem{EHPS} C.~Elsholtz, Z.~Hunter, L.~Proske and L.~Sauermann,
+\href{https://arxiv.org/abs/2406.12290}{Improving Behrend's construction:
+Sets without arithmetic progressions in integers and over finite fields},
+arXiv:2406.12290 (2024).
+\bibitem{ER} C.~Elsholtz and A.~Roth,
+\href{https://arxiv.org/abs/2611.40206}{A tower of reducible sets and new
+lower bounds for three-term progression-free sets in $\mathbb F_p^n$
+and in the integers}, arXiv:2611.40206 (2026).
+\bibitem{Gu} A.~Gu,
+\href{https://github.com/teorth/optimizationproblems/pull/840}{Three-term
+progression-free sets keeping the state of the previous row},
+online research note and checker, 14 December 2026.
+\end{thebibliography}
+\end{document}

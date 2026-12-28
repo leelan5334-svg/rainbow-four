@@ -1,0 +1,37 @@
+RainbowFour. Extension and persistence of private-colour witnesses.
+Lean 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lift.lean  sha256 c1a2fa08675fb1add5adf719ad4140d9f95b8d109eb6a70323a54a16366a9447
+'RainbowFour.Lift.continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Lift.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radii.lean  sha256 ad358542198901ea58490873d79dc53f6b2239cc2a9b07bbadfeb0f773d134fd
+'RainbowFour.Lift.same_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Lift.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Lift.radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extend.lean  sha256 113603568b9c902ce0982ac80462db4cf2c5437e2cd71194930039650c051635
+'RainbowFour.Lift.isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Lift.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Lift.outside_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Lift.midpoint_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Lift.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Lift.paint_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Lift.persistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Lift.lower_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Lift.monotone_at_private_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Three.lean  sha256 fb7b4625f7e90a8789a9dc8e112f604deb4b1499c3b3aedfbc1a4ad34bde512a
+'RainbowFour.Lift.fixed_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Lift.fixed_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Lift.trapped_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Lift.trapped_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Lift.unmarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.lean  sha256 4e8db864a7d5707323d5cd55101fef6ab293c156055a8a21e497f01f87553065
+'RainbowFour.Lift.cannot_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Capacity.lean  sha256 6ee191b0ab59219e971e5ff875edd0ba6488581957eb09d642b2e978732137f7
+'RainbowFour.Lift.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Lift.capacity_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Lift.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Lift.capacity_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Lift.capacity_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Lift.later_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Lift.obstruction_to_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Recompiled 6 modules and audited 27 declarations.

@@ -1,0 +1,17 @@
+Exact finite searches. Four-sets from independent BFS. Lower witnesses checked separately.
+Two orders for each upper bound, plus a positive control with aw-1 colours.
+L   order   four_sets   aw   full_rep_tuples   reversed_tuples   propagation_nodes   all_prefix_counts
+ 1      10          80    5                 0                 0                   0   [1, 6, 21, 19, 0]
+ 2      18         796    5                16                21                  16   [1, 14, 105, 199, 16]
+ 3      26        2664    6                 8                 9                   8   [1, 21, 231, 798, 348, 8]
+ 4      34        5768    6               334               419                 334   [1, 29, 435, 2245, 2690, 334]
+ 5      42       10024    7               203               337                 203   [1, 36, 666, 4794, 11518, 5228, 203]
+ 6      50       15508    8                16                60                  16   [1, 43, 946, 8801, 32617, 33404, 4947, 16]
+ 7      58       22276    8              5292              6010                5292   [1, 51, 1326, 15300, 78376, 142259, 63228, 5292]
+ 8      66       30148    9              2860              4014                2860   [1, 58, 1711, 23565, 155700, 423150, 383076, 81560, 2860]
+ 9      74       39296   10               540              1234                 540   [1, 65, 2145, 34372, 279397, 1032200, 1502236, 692033, 60796, 540]
+10      82       49680   10             53771             76161               53771   [1, 73, 2701, 49800, 485744, 2314284, 4813016, 3842656, 892493, 53771]
+11      90       61216   11             28729             31099               28729   [1, 80, 3240, 67151, 762862, 4498391, 12711114, 15826536, 7429758, 958390, 28729]
+12      98       73980   12              8860              8856                8860   [1, 87, 3828, 88121, 1142723, 8006544, 28541478, 48691209, 35745597, 9471187, 618175, 8860]
+PASS. No colouring with exactly aw colours avoids all rainbow four-sets.
+The lower colourings have aw-1 colours. Merging colours gives lower witnesses for every smaller count.

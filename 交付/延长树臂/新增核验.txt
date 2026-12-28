@@ -1,0 +1,26 @@
+Final search block for lengths 18, 19 and 20.
+First graph from adjacency and unweighted BFS. Compared against the explicit product metric.
+The previous file 核验记录.txt supplies the local bounds and the prefix results through length 17.
+The first occurrences are sorted by depth, then layer and arm in order 1, then arm and layer in order 2.
+All private IDs in this report use the first order. The two hubs are 0,1. At positive depth d the ID is 2+8*(d-1)+4*layer+arm.
+window.c  sha256 01b45b1429085e8db8183893aead187a32f4a75817db13f0aaafd8303ffc54b6
+windows.py  sha256 17fc775e9a2ee36d2d74f45ec6f632b4ac6c2f2ab3f2a2695c761887c0721c42
+certify.py  sha256 96f126af6b75ad22b15a32d678f135bc616d112b5c2690ab1ec772acc60b9a56
+further.py  sha256 4378b898a256b089376037335d5ef3f16db33bde2ee66909e2bf96662fca61c9
+核验记录.txt  sha256 7bb8af3943ad9fbf9d37cff584832fd0536e837e9ad659bc593e9fd1ca8fa172
+L=18. Exactly 14 colours without a rainbow. Private IDs: [34, 42, 62, 70, 79, 88, 95, 104, 113, 119, 129, 135, 144].
+After splitting off the first hub, 20 four-sets have four distinct colours.
+L=18, order=1, edges=176132, upper tested=15, exists=False, lower=15, nodes=50697083, ranks=[0, 1, 10, 180, 2215, 16294, 113982, 250180, 1242698, 3641417, 6897263, 10134123, 10292269, 13522508, 3987395, 298274, 298274].
+L=18, order=2, edges=176132, upper tested=15, exists=False, lower=15, nodes=57508671, ranks=[0, 1, 10, 180, 2260, 17318, 124351, 287354, 1440579, 4257632, 8104936, 11967191, 12103270, 14048045, 4496038, 329753, 329753].
+Both orders agree. Exact value a(18)=15.
+L=19. Exactly 15 colours without a rainbow. Private IDs: [36, 44, 64, 72, 78, 87, 94, 103, 113, 121, 131, 134, 149, 153].
+After splitting off the first hub, 24 four-sets have four distinct colours.
+L=19, order=1, edges=197460, upper tested=16, exists=False, lower=16, nodes=45051028, ranks=[0, 1, 11, 220, 3052, 26556, 123893, 577814, 772114, 2752293, 6064042, 8920462, 9617756, 7767199, 7134088, 1291527, 0, 0].
+L=19, order=2, edges=197460, upper tested=16, exists=False, lower=16, nodes=51507948, ranks=[0, 1, 11, 220, 3107, 28022, 136101, 648144, 904884, 3233222, 7159887, 10590246, 11346293, 8964846, 7039841, 1453123, 0, 0].
+Both orders agree. Exact value a(19)=16.
+L=20. Exactly 15 colours without a rainbow. Private IDs: [36, 44, 64, 72, 81, 87, 98, 102, 117, 121, 131, 135, 146, 157].
+After splitting off the first hub, 36 four-sets have four distinct colours.
+L=20, order=1, edges=219892, upper tested=16, exists=False, lower=16, nodes=367526191, ranks=[0, 1, 11, 220, 3052, 26556, 123893, 1029335, 2415587, 10634220, 28856895, 50616832, 70249547, 70606835, 93118683, 33343742, 3250391, 3250391].
+L=20, order=2, edges=219892, upper tested=16, exists=False, lower=16, nodes=410363657, ranks=[0, 1, 11, 220, 3107, 28022, 136101, 1145643, 2772862, 12279448, 33612036, 59381750, 81858947, 81480262, 93378646, 37166879, 3559861, 3559861].
+Both orders agree. Exact value a(20)=16.
+PASS. Exact values 15,16,16 for lengths 18,19,20. Computer-assisted, outside the Lean export.

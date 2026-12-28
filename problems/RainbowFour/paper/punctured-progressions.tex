@@ -1,0 +1,674 @@
+% Standalone source. Run Tectonic, or run XeLaTeX twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=26mm,bottom=26mm,left=27mm,right=27mm,
+            headheight=14pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{accent}{HTML}{086E69}
+\definecolor{ink}{HTML}{192D3D}
+\definecolor{quiet}{HTML}{546773}
+\hypersetup{pdftitle={Rainbow progressions on intervals and subdivided graphs},pdfauthor={},pdfsubject={Research note},
+            linkcolor=accent,citecolor=accent,urlcolor=accent}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{quiet}\scshape Rainbow progressions}
+\fancyhead[R]{\small\color{quiet}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyfoot[C]{\small\color{quiet}\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\small\color{quiet}\thepage}}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{1.2pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\renewcommand{\arraystretch}{1.10}
+\emergencystretch=1.3em
+\widowpenalty=9500
+\clubpenalty=9500
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\articletop}{%
+\thispagestyle{opening}
+\noindent{\small\color{accent}\bfseries RESEARCH NOTE}\hfill
+{\small\color{quiet}\sffamily Working draft \enspace / \enspace 27 December 2026}\par
+\vspace{3pt}\noindent{\color{accent}\rule{\linewidth}{1.05pt}}\par
+\vspace{8pt}\noindent{\fontsize{21}{25}\selectfont\color{ink}\bfseries
+Rainbow progressions on intervals\\[2pt]and subdivided graphs\par}\vspace{12pt}}
+\newenvironment{summarytext}{\begin{list}{}{\setlength{\leftmargin}{1.5em}%
+   \setlength{\rightmargin}{1.5em}\setlength{\topsep}{0pt}\setlength{\parsep}{0pt}}%
+   \item\relax\small\noindent\textcolor{accent}{\textbf{Abstract.}}\enspace}
+   {\end{list}\vspace{2pt}}
+
+\newcommand{\cart}{\mathbin{\vcenter{\hbox{\setlength{\fboxsep}{0pt}\fbox{\rule{0pt}{.55em}\rule{.55em}{0pt}}}}}}
+\newcommand{\aw}{\operatorname{aw}}
+\newcommand{\Iv}[1]{[#1]_0}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\begin{document}
+\articletop
+\begin{summarytext}
+Let $B_k(n)$ be the largest size of a subset of $n$ consecutive integers
+meeting every nonconstant integer $k$-term progression in at most $k-2$
+points. We show that a colouring of the interval with no rainbow
+$k$-term progression uses at most $192 B_k(n)$ colours, uniformly for
+$k\ge4$. The proof isolates colours of comparable multiplicity by an
+affine permutation, then combines the estimates at different scales by
+a digit construction. For a fixed graph whose edges are replaced by
+paths, the threshold in its Cartesian product with a fixed connected
+graph has order $B_k(L)$, where $L$ is the longest replacement length.
+For the two-layer, four-armed tree this gives a sublinear threshold
+with growth exponent one. We also give explicit bounds, small exact
+values and a correction to a digit argument for punctured progressions.
+\end{summarytext}
+
+\section{The comparison problem}
+
+Write $\Iv{n}=\{0,\ldots,n-1\}$. A progression has distinct terms and
+nonzero common difference. A \emph{punctured} $k$-term progression is
+obtained by omitting one term. In the definition of $B_k(n)$ the
+missing term is allowed to lie outside $\Iv n$. Write $W_k(n)$ for the
+maximum number of colours in a colouring of $\Iv n$ in which no
+$k$-term progression is rainbow, that is, has all colours distinct.
+
+\begin{theorem}\label{thm:main}
+For all integers $k\ge4$ and $n\ge1$,
+\begin{equation}\label{eq:interval}
+        B_k(n)\ \le\ W_k(n)\ \le\ 192 B_k(n).
+\end{equation}
+\end{theorem}
+
+For the lower bound give each member of an extremal set its own
+colour and use one further colour on the complement if it is nonempty.
+Butler et al.~\cite{Butler} used this construction for punctured
+four-term progressions. Our main point is the reverse inequality for
+an arbitrary colouring, with no assumptions on the colour classes.
+
+In a finite connected graph $H$ a $k$-term progression is an ordered
+list of distinct vertices whose consecutive graph distances are equal.
+It need not lie on a geodesic. Write $\aw(H,k)$ for the least positive
+$r$ such that every surjective $r$-colouring contains a rainbow
+progression. Merging colours preserves avoidance, so this is one more
+than the maximum number of colours in an avoiding colouring, even if
+$|V(H)|<k$. On a path the definition agrees with the interval definition,
+since reversing direction in a step of fixed length repeats a vertex.
+
+Let $T_{s,L}$ consist of $s$ paths of $L$ edges with a common initial
+vertex and otherwise disjoint. Put $X_L=T_{4,L}\cart P_2$ and
+$a_L=\aw(X_L,4)$. The four leaves of $T_{4,L}$ are pairwise at the
+diameter. This is the configuration in Conjecture~5.1
+of Berikkyzy et al.~\cite{Tree}. A four-colouring for $L=1$ already
+appears in a public comment~\cite{Prob}. We ask how the threshold
+changes as the arms grow.
+
+\begin{theorem}\label{thm:four}
+For every $L\ge1$, writing $r_3(L)$ for the largest size of a
+three-term-progression-free subset of $\Iv L$, we have
+\begin{align}
+ B_4(L)+6&\le 3a_L,\qquad a_L\le1536 B_4(L)+3,\label{eq:target}\\
+ \max\{5,\ 2^{\floor{\log_4 L}}+2,\ L e^{-(4+\log2)\sqrt{\log L}}\}
+ &\le a_L\le 10r_3(L)+3.\label{eq:explicit}
+\end{align}
+In particular $a_1=5$, $a_L\to\infty$, $\log a_L/\log L\to1$ and
+$a_L/L\to0$. For sufficiently large $L$ one also has
+\begin{equation}\label{eq:thin}
+ a_L\gg L(\log L)^{1/4}\exp\bigl(-2\sqrt{2\log3\,\log L}\bigr).
+\end{equation}
+\end{theorem}
+
+All unmarked logarithms are natural. A stronger lower bound in
+the companion note~\cite{Avg} is
+\[
+      a_L\gg L(1+\sqrt{\log L})\,
+      \exp\bigl(-2\sqrt{2\log(2500/971)\log L}\bigr).
+\]
+Indeed a set in which $x+y+z=3w$ forces equality of all four terms
+witnesses the defining avoidance condition for $B_4$, by setting
+$z=w$ or $z=y$. The two comparisons in
+\eqref{eq:target} fix the order up to absolute factors without
+determining the optimal lower-order term in $\log B_4(L)$.
+We first prove Theorem~\ref{thm:main}, then treat the geometry,
+including subdivisions of graphs containing cycles.
+
+\section{A reverse bound for intervals}
+
+Three consecutive members in the ordered list of a punctured
+progression have index gaps $(1,1),(1,2)$ or $(2,1)$. After possibly
+interchanging the ends they satisfy one of
+\begin{equation}\label{eq:patterns}
+             x+y=2z,\qquad x+2y=3z.
+\end{equation}
+For $k=4$, avoiding nonconstant solutions to these two equations
+is precisely the defining condition for $B_4$.
+
+\begin{lemma}\label{lem:scale}
+If $i\ge0$ and $m\ge1$, then $B_k(4^i m)\ge2^i B_k(m)$.
+\end{lemma}
+\begin{proof}
+Let $Y_i$ be the set of numbers with $i$ base-four digits, all $0$ or
+$1$, allowing leading zeros. Then $|Y_i|=2^i$ and $3\max Y_i=4^i-1$.
+Both equations in \eqref{eq:patterns} can be read digit by digit, and
+a strict weighted average of two different bits cannot be a bit. Thus
+only the constant solutions occur in $Y_i$.
+
+Take $S\subseteq\Iv m$ of size $B_k(m)$ witnessing the defining
+condition. The translates in $S+3mY_i$ are disjoint and the sumset
+lies in $\Iv{4^i m}$. In any relation \eqref{eq:patterns} on this
+sumset the two low parts are less than $3m$. The high parts therefore
+satisfy the same equation. In a putative punctured progression, every
+consecutive triple of retained terms has the same high part, and
+overlap forces a single high part throughout. Translating back gives a
+forbidden configuration in $S$.
+\end{proof}
+
+\subsection*{Isolating a frequency range}
+Fix a rainbow-free colouring. For $t=4^i$, let $c_i$ be the number
+of colours that occur at least $t$ but fewer than $4t$ times, and let
+$A_i$ be the union of these classes. Thus $|A_i|\ge t c_i$. We may
+suppose $c_i>0$ and $t\le n$. By Bertrand's postulate take a prime
+$3n<p\le6n$. Define
+\[
+ m=1+\floor{\frac{p-1}{24t}},\quad
+ I=[m-1,2(m-1)]\cap\Z,\quad J=[0,3(m-1)]\cap\Z.
+\]
+We have $24t(m-1)\le p-1$, $p\le24tm$, and $mt\le n$.
+For the last assertion use $t\le n$ when $m=1$ and $m\le2(m-1)$
+otherwise. We identify $I$ and $J$ with sets of standard representatives
+modulo $p$.
+
+Choose $g(x)=ux+v$ uniformly among the $p(p-1)$ affine permutations
+of $\F_p$. Select $x\in A_i$ if $g(x)\in I$ and no other point of
+its colour maps into $J$. Conditional on $g(x)=j\in I$, every other
+fixed $y\in\Iv n$ is sent uniformly to $\F_p\setminus\{j\}$.
+Each point of the same colour therefore rules out at most $3(m-1)$
+multipliers. Their union rules out at most
+$12t(m-1)\le(p-1)/2$. Summing over the $m$ target positions gives
+\begin{equation}\label{eq:average}
+  \mathbb E\,|\{\mbox{selected points}\}|
+           \ \ge\ \frac{|A_i|m}{2p}\ \ge\ \frac{c_i}{48}.
+\end{equation}
+
+\begin{lemma}\label{lem:lift}
+For every choice of $g$, at most $2 B_k(m)$ points are selected.
+\end{lemma}
+\begin{proof}
+Separate selected points into the two halves $2x<n$ and $2x\ge n$
+of the \emph{original} interval. In either half use $g(x)-(m-1)$,
+with $g(x)$ represented in $I$, as a label in $\Iv m$. The labels are
+distinct, and all the selected points have different colours by isolation.
+
+Suppose $k-1$ labels belong to an integer $k$-term progression. List
+them in progression order. For each consecutive triple of this list,
+the corresponding equation \eqref{eq:patterns} holds modulo $p$ on
+the original coordinates by affine invariance. Both sides lie between
+$0$ and $3(n-1)<p$, so the equation holds over the integers. If
+the original coordinates of the triple are $x_1,x_2,x_3$ and the
+index gaps are $h_1,h_2$, this says
+\[
+     (x_2-x_1)/h_1=(x_3-x_2)/h_2.
+\]
+Overlap gives a single signed step. Some gap is one since $k\ge4$,
+so the step is a nonzero integer. A pair at this gap also determines
+the image step modulo $p$.
+
+If the missing term is internal, its original coordinate lies between
+the extreme original coordinates and its image is the corresponding
+point in $I$. If an endpoint is missing, the retained coordinates form
+a progression in one half. Extend it by one step towards the other half.
+This stays in $\Iv n$, since the step is at most the span of that half.
+Either extension of the image progression lies in $J$, as its step
+has magnitude at most $m-1$. In both cases the added point is distinct
+from the chosen ones and has a colour different from all of theirs,
+by isolation in $J$. We get a rainbow progression, a contradiction.
+Each half supplies at most $B_k(m)$ labels.
+\end{proof}
+
+Combining \eqref{eq:average} and Lemmas~\ref{lem:scale}
+and~\ref{lem:lift} gives
+\[
+         c_i\le96 B_k(m)\le96\cdot2^{-i} B_k(n).
+\]
+Summing the geometric series proves Theorem~\ref{thm:main}. No
+independence of the different selection events was used.
+
+\section{Transferring sets to graph products}
+
+Let $G$ be a nonempty finite connected graph. Fix $b\in V(G)$,
+put $D=\max_v\dist_G(b,v)$ and $q=2D+1$. Distances in a Cartesian
+product add. Indeed, projection bounds the number of steps in each
+coordinate from below and concatenating two shortest paths attains
+their sum.
+
+\begin{proposition}\label{prop:spider}
+For $s,L\ge1$ and $k\ge4$,
+\[
+ 2+\frac{B_k(L)}q\ \le\ \aw(T_{s,L}\cart G,k)
+       \ \le\ |V(G)|\bigl(1+192s B_k(L)\bigr)+1.
+\]
+\end{proposition}
+\begin{proof}
+For the upper bound apply Theorem~\ref{thm:main} on the $L$ positive
+depths of each arm in each layer, counting the centres separately.
+
+For the lower bound take a largest residue class modulo $q$ in a
+witness for $B_k(L)$. Map each of its elements $x$ to depth
+$1+q\floor{x/q}$ on a single arm in layer $b$. This changes every
+coordinate by the same translation. Give each marked vertex a private
+colour and give all others one common colour, used at the centre.
+
+From a rainbow progression we could retain $k-1$ marks. Two are
+consecutive in the original sequence, so the common distance $d$ is
+a multiple of $q$. Suppose a missing internal vertex $w$ separates
+two retained marks of depths $i,j$. Their first coordinates lie on
+the same arm. A first coordinate on another arm cannot be equidistant
+from them, and on the chosen arm it must lie at their midpoint. Thus
+\begin{equation}\label{eq:bridge}
+         |i-j|+2t=2d,\qquad t=\dist_G(b,w_G)\le D.
+\end{equation}
+Here $w_G$ denotes the second coordinate. Since $q$ divides both
+$|i-j|$ and $2d$, we have $q\mid 2t$ and hence $t=0$.
+
+The retained depths now change by $\pm d$, except possibly once by
+$\pm2d$. They are distinct and congruent modulo $d$, and their span
+is at most $(k-1)d$. Starting at their minimum, a $k$-term progression
+of step $d$ contains all of them, regardless of any reversals. Undoing
+the translation contradicts the defining property of the witness.
+\end{proof}
+
+Taking $s=4$ and $G=P_2$ gives \eqref{eq:target}. In particular, the
+spacing is important. The depths $1,2,5$ avoid \eqref{eq:patterns},
+but using them without spacing in layer zero allows
+$(2,0),(5,0),(3,1),(1,0)$ on that arm. All three distances are $3$.
+
+\begin{theorem}\label{thm:sub}
+Let $H$ be obtained from a finite connected simple graph $F$ with at
+least one edge by replacing each edge by a path of positive length,
+with disjoint interiors. If $L$ is the largest length, then
+\begin{align*}
+ 2+\frac{B_k(L)}{3q}
+ &\le \aw(H\cart G,k)\\
+ &\le |V(G)|\bigl(|V(F)|+384|E(F)| B_k(L)\bigr)+1 .
+\end{align*}
+Thus for fixed $F,G$ the order is $B_k(L)$ even when the replacement
+lengths vary independently.
+\end{theorem}
+\begin{proof}
+Take a longest replacement path $p_0,\ldots,p_L$ and let
+$M=\ceil{L/3}$. Use the block $p_M,\ldots,p_{2M-1}$. Its distance
+along the path to either endpoint is at least $M-1$, since
+$L\ge3M-2$. All internal vertices have degree two. A walk starting
+in the block and taking at most $M-1$ steps cannot leave the path,
+even if it reaches an endpoint on its last step. The block is
+therefore isometric.
+
+Partitioning $\Iv L$ into at most three intervals gives
+$B_k(L)\le3B_k(M)$. Mark a largest residue class from a witness for
+$B_k(M)$ as before, now using indices $M+q\floor{x/q}$. If $M=1$
+the colouring already suffices. Otherwise adjacent marks in any
+putative rainbow sequence force $d\le M-1$. Both paths of length $d$
+from marks to a missing internal vertex project into the replacement
+path. Hence \eqref{eq:bridge} still holds, and the argument of
+Proposition~\ref{prop:spider} gives the lower bound.
+
+For the upper bound split the interior of a path of length $\ell$
+into two consecutive blocks, each of size at most $\ceil{(\ell-1)/2}$.
+For two vertices at separation $h$ in either block we have $h\le\ell/2$.
+A detour through both endpoints uses at least $\ell-h\ge h$ edges,
+and a shortest path does not revisit the same endpoint. Each block
+is isometric. Count the original vertices separately and apply
+Theorem~\ref{thm:main} on the blocks in each layer.
+\end{proof}
+
+\section{Quantitative bounds for four terms}
+
+\subsection*{Two finite digit constructions}
+The set $Y_i$ in Lemma~\ref{lem:scale} gives an immediate lower bound
+for $X_L$. Mark the depths $1+3y$ for $y\in Y_i$ in a single arm and
+layer. The largest depth is $4^i$. The proof of
+Proposition~\ref{prop:spider} applies, giving $a_L\ge2^i+2$ for
+$4^i\le L$.
+
+For a denser construction take integers $h\ge2$, $d\ge1$ and a base
+$B\ge2$ with $3(d-1)<B$ and $B^h\le L$. In $\Iv d^h$ (the product
+of $h$ copies of $\Iv d$), some squared Euclidean norm occurs at
+least $d^{h-2}/h$ times, since there are at most $h(d-1)^2+1\le hd^2$
+possible values. Encode a vector by $b(x)=\sum_{j=0}^{h-1}x_j B^j$.
+The depths $1+3b(x)$ do not exceed $B^h$, and either relation
+$b(x)+w b(y)=(w+1)b(z)$, $w=1,2$, holds coordinatewise whenever
+it holds in the integers. Now
+\begin{equation}\label{eq:convex}
+ \norm{x}^2+w\norm{y}^2-(w+1)\norm{z}^2
+                =\frac{w}{w+1}\norm{x-y}^2
+\end{equation}
+forces $x=y=z$ on a single sphere. Thus $a_L\ge2+d^{h-2}/h$.
+
+Here avoiding carries for the coefficient three is essential. With
+the notation of \cite[Proposition 2.12]{Butler}, set $m=d=3$,
+$\ell=5$, and use base $2d-1=5$. The vectors
+$(1,2,0),(2,0,1),(0,2,1)$, least significant digit first, have
+squared norm five and encode $11,27,35$. These are three terms of
+$11,19,27,35$. This contradicts the stated assertion for that layer.
+The digit condition above repairs the construction and retains a
+lower bound of the intended order $L\exp(-O(\sqrt{\log L}))$.
+
+For $L\ge4096$ put $s=\sqrt{\log L}$, $h=\ceil s$, $z=L^{1/h}$,
+$r=\floor{z/2}$, $B=2r-1$ and $d=\ceil{r/2}$. These satisfy the
+digit conditions. Also $r>z/e$, since $z\ge16$ if $h=3$, while
+for $h\ge4$ we have $\log z>(h-1)^2/h\ge9/4$. In both cases
+$z/2-1>z/e$. It follows that
+\begin{align*}
+ \log(d^{h-2}/h)
+ &\ge\log L-2\log L/h-(h-2)(1+\log2)-\log h\\
+ &\ge\log L-(4+\log2)\sqrt{\log L}.
+\end{align*}
+For $1\le L<4096$ the asserted exponential lower bound is at most one.
+
+\subsection*{A thin shell for the two equations}
+We give the details of a simultaneous version of the construction
+of Green and Wolf~\cite{GW}. Put
+\[
+ N=1+\floor{(L-1)/3},\quad h=\ceil{\sqrt{2\log N/\log3}},\quad
+ \delta=hN^{-2/h}/64^2.
+\]
+Assume $N$ is sufficiently large that $\delta\le\sqrt h$. In
+the torus $(\mathbb R/\Z)^h$ take $Q=[0,1/3)^h$ with centre $c$.
+For a uniform point $U$ of $Q$, the variance of $\norm{U-c}^2$
+is at most $h/1296$ by independence. At least half the cube lies in a
+squared-radius interval of length $2\sqrt h$ by Chebyshev's inequality.
+Dividing into at most $3\sqrt h/\delta$ intervals of length at most
+$\delta$, we obtain a shell $E\subset Q$ with Haar measure
+$\mu(E)\ge3^{-h}\delta/(6\sqrt h)$.
+
+Take independent uniform torus points $\alpha,\beta$ and retain
+$j\in\Iv N$ if $u_j=\beta+j\alpha$ belongs to $E$. For $i\ne j$ the
+pair $(u_i,u_j)$ is uniform on the product torus, since the defining
+integer matrix has nonzero determinant and hence induces a surjective
+homomorphism preserving normalized Haar measure. If all three terms
+of $i+wj=(w+1)l$, $w=1,2$, are retained, the analogous relation in
+$Q$ holds over the reals, as each side is coordinatewise in $[0,1)$.
+Applying \eqref{eq:convex} about $c$ gives
+\[
+      \frac{w}{(w+1)^2}\norm{u_i-u_j}^2\le\delta,\qquad
+                        \norm{u_i-u_j}\le3\sqrt\delta .
+\]
+An $h$-ball of radius $R$ has volume at most
+$(\sqrt{2\pi e}\,R/\sqrt h)^h$. To see this, integrate the function
+$\exp(-h\norm{x}^2/(2R^2))$ first on the ball, where it is at least
+$e^{-h/2}$, and then on all of space.
+Consequently the expected number of retained nonconstant relations
+is at most
+\[
+     2N^2\mu(E)(13\sqrt{\delta/h})^h
+           = 2N\mu(E)(13/64)^h < N\mu(E)/2 .
+\]
+Some choice leaves at least $N\mu(E)/2$ points after deleting one
+point per relation. This is at least
+\[
+ \frac{N\sqrt h}{12\cdot64^2}
+           \exp\bigl(-h\log3-2\log N/h\bigr).
+\]
+Since $h\log3+2\log N/h\le2\sqrt{2\log3\log N}+\log3$, marking
+depths $1+3j$ proves \eqref{eq:thin}.
+
+\subsection*{Counting first appearances}
+On an isometric path indexed by $\Iv L$ retain the first occurrence
+of each colour. If $x<y<z$ are three retained positions in progression
+with step $d$, then $d>x$. Otherwise the earlier vertex $x-d$ has a
+colour different from all three, producing a rainbow progression.
+Assign to $j$ the label
+\[
+             \floor{\log_2((j+1)^2)}\pmod3 .
+\]
+Since $d>x$, we have $3/2\le(z+1)/(y+1)<2$. Squaring shows that
+the two integer logarithms at $y,z$ differ by one or two. Each label
+class is therefore three-term-progression-free. At most $3r_3(L)$
+colours occur on the path.
+
+A sharper count applies when some colours are already counted.
+Suppose for every $x<d\le L$ there is a vertex of a counted colour
+at distance $d$ from position $x$. Retain only first occurrences of
+uncounted colours. A progression among them can be extended backwards
+on the path if $d\le x$, or by using that counted colour if $d>x$.
+Thus at most $r_3(L)$ new colours occur.
+
+In layer zero count the centre and one arm first. On each further
+arm, position $x$ has depth $x+1$, and for $d>x$ a point at depth
+$d-x-1$ on the first arm serves, with depth zero denoting the centre.
+This costs at most $1+6r_3(L)$ colours for the layer. Count the other
+centre. On each arm in layer one, for $d=x+1$ use the depth-one
+vertex of the same arm in layer zero. For $d\ge x+2$ use depth
+$d-x-2$ on another arm in layer zero. The second layer adds at most
+$1+4r_3(L)$ colours. This proves the upper bound in
+\eqref{eq:explicit}. Roth's theorem~\cite{Roth} now gives $a_L=o(L)$.
+Together with the exponential lower bound this implies the two
+remaining limits of Theorem~\ref{thm:four}.
+
+\section{Longer punctured progressions}
+
+We give a Rankin-type estimate in which the exponent improves with
+$k$. We use the polynomial-progression viewpoint described by
+O'Bryant~\cite{OB}. The missing index can be in the middle, so it
+is useful to carry a family of index sets through the induction.
+
+\begin{proposition}\label{prop:rankin}
+For fixed $k\ge4$, let $h=\ceil{\log_2(k-1)}$. There is $C_k>0$
+such that for all $N\ge1$,
+\[
+             B_k(N)\ge N\exp\bigl(-C_k(\log N)^{1/h}\bigr).
+\]
+\end{proposition}
+\begin{proof}
+Fix a finite nonempty family of rational index sets $I$, each of size
+at least $r$. For $d\ge1$ and $j\ge0$ with $2^j d<r$, we construct
+$S\subseteq\Iv N$ of size at least
+$N\exp(-C(\log N)^{1/(j+1)})$ avoiding the values
+$\{P(i):i\in I\}$ of every nonconstant rational polynomial of degree
+at most $d$ on every such $I$. The values may repeat. For $j=0$
+a singleton suffices, since a nonconstant polynomial cannot be
+constant on more indices than its degree.
+
+For $j\ge1$ choose $d+1$ indices per $I$ as interpolation nodes.
+For each other index clear denominators in the interpolation formula
+$bP(i)=\sum_\ell a_\ell P(i_\ell)$, with $b>0$. Fix an integer $K\ge2$
+exceeding every $b+\sum_\ell |a_\ell|$. For large $N$ put
+\[
+ m=\ceil{(\log N)^{1/(j+1)}},\quad B=\floor{N^{1/m}},\quad
+ D=\floor{B/K},\quad M=1+m(D-1)^2.
+\]
+Use $m$ base-$B$ digits from $\Iv D$. Each interpolation equation
+then holds digit by digit. The discrepancy in the lowest digit is
+divisible by $B$ and has absolute value less than $B$. Remove this
+digit and repeat. Thus each digit, as a function of the index,
+is a polynomial of degree at most $d$ on $I$.
+
+Induct with $(2d,j-1)$ to obtain $R\subseteq\Iv M$. Keep vectors
+whose squared norm belongs to $R+t$, for the best choice of the
+integer $t$ between $1-M$ and $M-1$. Double counting retains at least
+$D^m|R|/(2M-1)$ vectors. A forbidden configuration of encodings would
+yield digit polynomials $P_\nu$, at least one nonconstant.
+If their maximum degree is $e$, then $\sum_\nu P_\nu^2-t$ has
+degree exactly $2e$ by positivity of its leading coefficient.
+Its values on $I$ belong to $R$, a contradiction.
+
+For large $N$, $D\ge N^{1/m}/(4K)$ and
+$\log M\le\log(2m)+2\log N/m$. Thus the loss in logarithmic size is
+at most $m\log(4K)+\log2+C'(\log M)^{1/j}=O((\log N)^{1/(j+1)})$.
+Increasing the constant covers the remaining $N\ge2$, and $N=1$ is
+immediate. Take all $k$ sets $\Iv k\setminus\{i\}$, with $r=k-1$,
+$d=1$ and $j=h-1$. Then $2^j<r$ as required.
+\end{proof}
+
+In particular the power of $\log N$ drops to $1/3$ at $k=6$ and to
+$1/4$ at $k=10$. The lower bounds in Proposition~\ref{prop:spider}
+and Theorem~\ref{thm:sub} transfer this estimate to the respective
+graph families.
+
+\section{Stars and finite examples}
+
+\begin{proposition}\label{prop:star}
+For every $s\ge2$, $\aw(K_{1,s}\cart P_2,4)=5$. Moreover $a_L\ge5$
+for every $L\ge1$.
+\end{proposition}
+\begin{proof}
+In either bipartite graph use three colours on one side and a fourth
+colour on the whole other side. An even step stays on one side, while
+an odd step visits the monochromatic side twice. This proves both
+lower bounds.
+
+For the star product write the two sides as
+$\{u,a_1,\ldots,a_s\}$ and $\{v,b_1,\ldots,b_s\}$, with centres $u,v$
+and matching leaf pairs $a_i,b_i$. Distinct vertices within a side
+are at distance two. In an avoiding five-colouring each side uses at
+most three colours, hence has at least two colours exclusive to it.
+If the centres differ in colour, take leaves $a_i,b_j$ of exclusive
+colours different from their own side's centre. Then $a_i,v,u,b_j$
+is rainbow with step one. If the centres agree, choose two leaves of
+different exclusive colours on each side. When a chosen index $i$
+is common to both sides, use the other chosen $a_j$ to form
+$a_j,v,a_i,b_i$. Otherwise alternate the four chosen leaves between
+the sides, with all three distances equal to three.
+\end{proof}
+
+This finishes Theorem~\ref{thm:four}. We record two finite checks.
+The first uses a fixed colouring valid for arbitrarily long arms.
+Within a row of Table~\ref{tab:marks}, the entries are depths. Give
+each of the 34 listed vertices a private colour and colour all remaining
+vertices alike.
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}cllll@{}}
+\toprule
+Layer & Arm A & Arm B & Arm C & Arm D\\
+\midrule
+0 & $25,43,45,54$ & $34,38,56,62$ & $36,58,59,63,64$ & $27,29,32,47,49$\\
+1 & $27,29,32,47,49$ & $34,38,52,56$ & $36,40,41$ & $25,43,45,54$\\
+\bottomrule
+\end{tabular}
+\caption{A rainbow-free 35-colouring for all $L\ge64$.}\label{tab:marks}
+\end{table}
+
+Write $h(y)$ for depth and $\epsilon(y,z)$ for the indicator of
+different layers. Direct substitution for every ordered triple of
+distinct marks $x,y,z$ gives
+\begin{align*}
+ d(x,y)&\ne d(y,z), &
+ |h(y)-h(z)|&\ne\epsilon(y,z),\\
+ 2d(x,y)&\ne d(y,z), &
+ 2d(x,y)&\ne d(y,z)+2\quad\mbox{if }\epsilon(y,z)=0.
+\end{align*}
+For this check $d(y,z)$ is $\epsilon(y,z)$ plus the absolute depth
+difference on one arm or the depth sum on different arms. The first
+test rules out three consecutive marks. For an ordering $x,y,w,z$
+with $d(y,w)=d(w,z)$, the tree coordinate of $w$ must lie on the
+tree path between $y$ and $z$. Off this path the absolute difference
+of the tree distances is the absolute depth difference, or the depth
+sum if $w$ lies beyond one of two different arms' endpoints on the
+path. The former cannot cancel the layer difference by the second
+test, and the latter is at least two. On the path, twice the common
+distance is $d(y,z)$, or $d(y,z)+2$ when the layers of $y,z$ coincide.
+The last two tests exclude both possibilities. This proves
+$a_L\ge36$ for every $L\ge64$, without assuming monotonicity.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+$L$ &1&2&3&4&5&6&7&8&9&10&11&12\\
+$a_L$ &5&5&6&6&7&8&8&9&10&10&11&12\\
+\bottomrule
+\end{tabular}
+\caption{Small exact values from exhaustive search.}\label{tab:small}
+\end{table}
+
+For Table~\ref{tab:small}, breadth-first search gives the distance
+matrix. Fixing the middle pair and ranging the ends over the two
+corresponding spheres enumerates all four-sets that support a
+progression. In a fixed vertex order, index colours by their first
+occurrences. Enumerate these representatives in increasing order.
+Three representatives in a four-set force the remaining colour into
+their three-element palette. More generally, if the other three
+domains are pairwise disjoint, intersect the fourth domain with
+their union. An empty domain discards a branch. Once propagation
+stops, branch on every colour remaining at an undetermined vertex.
+These are necessary restrictions, so an exhaustive failure at $r$
+colours is an upper certificate when combined with an explicit
+avoiding $(r-1)$-colouring. The companion code uses two vertex orders
+and verifies the lower witnesses separately.
+
+\section{Verification and scope}
+
+The companion Lean 4.36.0 development uses Mathlib graph distances
+and surjective colourings. In the namespace \texttt{RainbowFour},
+\texttt{punctured\_line\_bound} proves the upper bound of
+\eqref{eq:interval} for $k=4$, and \texttt{comparison} gives
+\eqref{eq:target}. The development includes the explicit finite bounds,
+the three limits, \texttt{Star.exact\_value}, the carry example and
+\texttt{Witness.from64}. The latter checks the finite triples by
+kernel reduction and quantifies over all $L\ge64$. In the subnamespace \texttt{General},
+\texttt{comparison\_all} proves Theorem~\ref{thm:main} for every
+$k\ge4$, \texttt{spider\_product} proves Proposition~\ref{prop:spider},
+and \texttt{subdivision} proves Theorem~\ref{thm:sub} for a graph
+covered by the original vertices and unbranched replacement paths.
+The lemmas \texttt{four\_B} and \texttt{four\_aw} identify the two
+sets of definitions at length four. The proof of Proposition~\ref{prop:rankin}
+in \texttt{Rankin.punctured\_bound} uses dyadic rounding and
+\texttt{Rankin.polynomial}. Estimate~\eqref{eq:thin} has a paper proof.
+The stronger bound is formalized in \texttt{Torus.graph\_bound}.
+The entries for $2\le L\le12$ use the separate C and
+Python search. No search is needed for the asymptotic claims.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{Tree}
+Z.~Berikkyzy, J.~Miller, E.~Sprangel, S.~Walker and N.~Warnberg,
+\href{https://doi.org/10.5614/ejgta.2026.14.2.2}{Anti-van der Waerden
+numbers of graph products with trees}, \emph{Electron. J. Graph Theory
+Appl.} \textbf{14} (2026), 273--290. See Conjecture~5.1.
+
+\bibitem{Butler}
+S.~Butler, C.~Erickson, L.~Hogben, K.~Hogenson, L.~Kramer,
+R.~L.~Kramer, J.~C.-H.~Lin, R.~R.~Martin, D.~Stolee, N.~Warnberg
+and M.~Young, \href{https://arxiv.org/abs/1404.7232}{Rainbow arithmetic
+progressions}, \emph{J. Combin.} \textbf{7} (2016), 595--626.
+We use the numbering of the journal version.
+
+\bibitem{GW}
+B.~Green and J.~Wolf,
+\href{https://arxiv.org/abs/0810.0732}{A note on Elkin's improvement
+of Behrend's construction}, arXiv:0810.0732.
+
+\bibitem{OB}
+K.~O'Bryant,
+\href{https://arxiv.org/abs/0811.3057}{Sets of integers that do not
+contain long arithmetic progressions}, \emph{Electron. J. Combin.}
+\textbf{18} (2011), no.~1, Paper~59.
+
+\bibitem{Avg}
+\emph{A finite construction for sets avoiding averages of three integers},
+companion research note, 27 December 2026. See Theorem~1 and Corollary~5.
+
+\bibitem{Prob}
+ProbXiv, \href{https://probxiv.com/problems/anti-van-der-waerden-numbers-of-graph-products-with-trees}{Anti-van der Waerden numbers of graph products with trees},
+comment 1, 17 August 2026. The four-colouring is independently
+checked in the companion files.
+
+\bibitem{Roth}
+K.~F.~Roth, On certain sets of integers, \emph{J. London Math. Soc.}
+\textbf{28} (1953), 104--109.
+\end{thebibliography}
+\end{document}

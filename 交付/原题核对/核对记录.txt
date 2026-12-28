@@ -1,0 +1,19 @@
+Lean 4.36.0. Rebuilt RainbowFour required for Answer and Inspect only.
+Question.lean  sha256 36ef48fb2c6ea954241e9ffa43767b0fea294110692ec75dd50613c735dbc181
+Answer.lean  sha256 39c0735be6b66f02b30cd7c5a6e509b8911ef00951a1b46349cc29083ff5dd50
+'Question.same_arm_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question.same_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question.same_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question.same_colouring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question.same_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question.least_forcing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question.answered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Inspect.lean  sha256 cd593cd92f142b378f56eb46e3aeaf77a502d3a0aab46684333d1a29506a005c
+'Question.forcing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question.available_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question.last_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question.four_colours_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question.thirty_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Question.lean compiled without the solution directory on LEAN_PATH.
+PASS. Independently stated problem linked to the proved results. Audited 13 declarations.

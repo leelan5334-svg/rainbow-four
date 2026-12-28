@@ -1,0 +1,13 @@
+Lean 4.36.0. Extended lower bound via a diameter and both layers.
+Diameter.lean  sha256 8e5450c4f20b2926c8154803be6f0fbcde8a6d6948609e6ff18776ec221ab88a
+'RainbowFour.Diameter.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Diameter.radial' depends on axioms: [propext, Quot.sound]
+'RainbowFour.Diameter.on_diameter' depends on axioms: [propext, Quot.sound]
+'RainbowFour.Diameter.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Diameter.bisector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Diameter.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Diameter.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Diameter.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Diameter.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Diameter.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Audited 10 declarations including the two-layer comparison.

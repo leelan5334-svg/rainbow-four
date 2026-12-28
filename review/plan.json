@@ -1,0 +1,32 @@
+{
+  "commands": [
+    "tools/verify.py --lean-only",
+    "交付/原题核对/build.py",
+    "extension/verify.py"
+  ],
+  "imports": [
+    "RainbowFour",
+    "Inspect",
+    "Diameter",
+    "Capacity"
+  ],
+  "extra_paths": [
+    "交付/.build/question",
+    "交付/.build/diameter",
+    "problems/RainbowFour/.build/extension"
+  ],
+  "backend": "verify",
+  "dependency_env": [
+    "RAINBOW_PROJECT"
+  ],
+  "count": 239,
+  "checkers": [
+    "nanoda_bin",
+    "con-leche",
+    "con-ron",
+    "leanchecker",
+    "leanchecker-paranoid",
+    "lean4lean"
+  ],
+  "bounded": false
+}

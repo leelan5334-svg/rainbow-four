@@ -1,0 +1,9 @@
+L = 21 marked = 15 four-sets = 243600 by marked count = {0: 171851, 1: 65401, 2: 6348} lower bound = 17
+L = 22 marked = 16 four-sets = 268544 by marked count = {0: 187831, 1: 73402, 2: 7311} lower bound = 18
+L = 23 marked = 16 four-sets = 294640 by marked count = {0: 209952, 1: 77369, 2: 7319} lower bound = 18
+PASS. Each additional vertex may take the background colour under the extension theorem.
+
+L=21, order=1, edges=243600, upper tested=17, exists=False, lower=17, nodes=330924223, ranks=[0, 1, 12, 264, 4086, 41351, 239585, 666823, 3984957, 6179202, 20794410, 43279628, 61695304, 67091589, 52693248, 55039560, 16125809, 1544197, 1544197].
+L=21, order=2, edges=243600, upper tested=17, exists=False, lower=17, nodes=373785091, ranks=[0, 1, 12, 264, 4152, 43375, 260456, 752158, 4518749, 7209494, 24536032, 51105711, 72225893, 77825787, 59928715, 54340855, 17747655, 1642891, 1642891].
+L=21, order=1, edges=243600, upper tested=18, exists=False, lower=17, nodes=29859724, ranks=[0, 1, 12, 264, 4086, 41351, 239585, 666823, 772289, 2752371, 2403755, 5145238, 6758357, 5905478, 3300559, 1145408, 634793, 89354, 0, 0].
+L=21, order=2, edges=243600, upper tested=18, exists=False, lower=17, nodes=34876868, ranks=[0, 1, 12, 264, 4152, 43375, 260456, 752158, 905059, 3233174, 2881665, 6213217, 8032052, 6847195, 3766935, 1263270, 577170, 96713, 0, 0].

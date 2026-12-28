@@ -1,0 +1,258 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Checked all 9 manifest revisions.
+Python 3.12.14
+L=1: 5040 ordered tuples, APs by distance {1: 104, 2: 240, 3: 96}; 80 different four-sets. Published exact 4-colouring verified.
+L=1: all non-rainbow partitions by colour count {1: 1, 2: 511, 3: 9330, 4: 50}; a_1=5. Example (0, 1, 1, 1, 1, 1, 0, 0, 2, 3).
+Base 5, squared norm 5: [7, 11, 27, 35, 51, 55] contains 11, 27, 35 from 11, 19, 27, 35.
+L=4: 34 vertices, depths [1, 4], 3 colours, 0 candidate ordered tuples, 0 rainbow APs.
+L=16: 130 vertices, depths [1, 4, 13, 16], 5 colours, 12120 candidate ordered tuples, 0 rainbow APs.
+L=64: 514 vertices, depths [1, 4, 13, 16, 49, 52, 61, 64], 9 colours, 681744 candidate ordered tuples, 0 rainbow APs.
+Negative control: unscaled clean triple (1, 2, 5) gives 2 rainbow APs.
+3 arms x path P3: 237 vertices, 22392 candidates, 0 rainbow APs.
+3 arms x cycle C5: 395 vertices, 37560 candidates, 0 rainbow APs.
+3 arms x complete K4: 196 vertices, 18456 candidates, 0 rainbow APs.
+L=64: 514 vertices, 34 private colours plus one common colour.
+Private vertex IDs: [25, 43, 45, 54, 98, 102, 120, 126, 164, 186, 187, 191, 192, 219, 221, 224, 239, 241, 284, 286, 289, 304, 306, 355, 359, 373, 377, 421, 425, 426, 474, 492, 494, 503]
+Checked 6522632 ordered graph progressions, including reversals.
+Number by private vertices: {0: 5046462, 1: 1376416, 2: 99754}
+PASS. Every progression has at most two private vertices, so a_64 >= 36.
+Profile: 6 polynomial intervals, 11 Bernstein coefficients.
+Exact integral of f: 13620069042690265/15585105974154624
+Minimum certified residual: 153082422836929/9740691233846640000 > 3/200000. Grid, rate and exponent checks passed.
+Grid denominator 7, dimension 2: 24 points, 219 relations, 195 nonconstant, all tests passed (summands unordered).
+Grid denominator 5, dimension 3: 47 points, 577 relations, 530 nonconstant, all tests passed (summands unordered).
+Grid denominator 4, dimension 4: 27 points, 144 relations, 117 nonconstant, all tests passed (summands unordered).
+PASS. Exact profile certificate and finite circle regressions.
+Rankin: 118 pattern-degree pairs, 232462 input tuples, 1406 lifts.
+Nonconstant lifts: 328, including 168 with repeated values.
+PASS. All translated layers were flat. The unsafe base-3 control failed to lift as expected.
+RainbowFour/Core.lean  sha256 3c16ccdc1798b4f9f1af6e6192564a64d6fe06c67d8f0df0f67389a775706229
+RainbowFour/Metric.lean  sha256 6d97c603de8fc0e5b8534679cd65cb5d58be43a463d733b199d6cce4c64ef1c2
+RainbowFour/Digits.lean  sha256 1c551f144c4061ed6d40f38df9e78ac43b2220e5fac3075957875a3e29109b9d
+RainbowFour/Bounds.lean  sha256 3b3f05f5e0036d411c3fbba5e79293348bb4c8ab010328dbdb662dbf2ec42195
+RainbowFour/Upper.lean  sha256 4952c638ac8baadeeb393eb5f7a225f3a8dcb92e98d9132982ef74834cae1aaf
+RainbowFour/Star.lean  sha256 fdb5cc07f7d31f75709c440584bc9f56ee8e95532699461bf4c49057cc5e717d
+RainbowFour/Punctured.lean  sha256 7e8fa67c2641087ab6f616e8e914b1296312a2275f02798a4126ec161ffb041b
+RainbowFour/Isolation.lean  sha256 b51e5c7737e4904ec956bd146a07430de4500a901153f02948b89b022cc3af57
+RainbowFour/Sampling.lean  sha256 46b6527a6191f38110f10160278f19fd7cb89afa032e79d2fc79cb6075d9418a
+RainbowFour/Comparison.lean  sha256 7503577fdc065f2736583a94ebf0331f65c6daf5d9bad6487d1c61e822073b66
+RainbowFour/Witness.lean  sha256 d51cee4206eb34c0d9b481840d3bb0fa4aca5941fb05c07e302f4a02fe80b790
+RainbowFour/Pattern.lean  sha256 fc537880d0fe3d79a0f2055f6ae2518aade9ab0cffcf247f4517fe4e7a51ea02
+RainbowFour/KAmplify.lean  sha256 78aa8a4fd21c26dbbbba3f021bb9a72c5c5f356379c5b6d3b433e751c9ff3e52
+RainbowFour/KComplete.lean  sha256 6a4c580c1f26abcc140af25987c810aef2eebb8e77e07e4f0fff9bd371630e28
+RainbowFour/KExtract.lean  sha256 6e9544d5ef416c859f574237ea6703cf82c05deec9da56e71dbac1d7b8c7557f
+RainbowFour/KBound.lean  sha256 18934cb9f10274b84fea96fb334c01e8203eabae5183bebebe86b6a4b1d588be
+RainbowFour/KSpan.lean  sha256 ee688a8704ee66fe1e0092748a6b46e3590d5ac01eaaa5ec358eb58c2def021e
+RainbowFour/KGraph.lean  sha256 dc158eca1f8e91ece86c994862598c9cb8b12ed7d06d98b43ae4ed51d30e70cf
+RainbowFour/KTransfer.lean  sha256 435df1a18d355087daff64682462822561cb0f81a22733e0671b8b5d70a9980d
+RainbowFour/KProduct.lean  sha256 7d3884727ab87484344555f96e0bc107de186cdfe9673c3980dcb86367d893e6
+RainbowFour/KPaths.lean  sha256 75100e3c9bb9f271eef49f5a08b7f863bb84de63f1918d24b4c0614543eb2c34
+RainbowFour/KSubdivision.lean  sha256 89ebb6d071744844f6e36ab791e268bf7837167c789434aa348958cbcb4e11be
+RainbowFour/Torus.lean  sha256 cf4848a59ac7a7403312641321423f0696a8f5b2bd0ef9e9bee7ce43827bad68
+RainbowFour/TorusProfile.lean  sha256 8a27c6df6f4263721e17359cc88adbf3a49fdcef9035a244238b279979e7d982
+RainbowFour/TorusBins.lean  sha256 439ae44ec096c101d2aefd265efba3969975fa482ae7cbf0321e97b7979370a9
+RainbowFour/TorusGrid.lean  sha256 700cba045f35819420cd9af7761e85fe8274e8d18a8970e347214a74f96cef95
+RainbowFour/TorusMass.lean  sha256 aadbca1cf37beb7350d2854a15748c248d590dc01ec8a168d9c8eacb78f21432
+RainbowFour/TorusDistance.lean  sha256 c9e995958851f4f114bc1ccdb76f925dcec9090ee44b1c842ab733782e9a319a
+RainbowFour/TorusShell.lean  sha256 fe0266961c80c68914ba2428e60debd52017e68ae7a5b1744016a2dd4e692786
+RainbowFour/TorusBound.lean  sha256 f77b4dedb7f0772cbc2b440a70316be232737ed0fb4e6b14eea1d55e1fbde610
+RainbowFour/RankinDigits.lean  sha256 387b1eb282cde04000712d2f46415e7737ade4f2d68f1dc4da97f584ae91de28
+RainbowFour/RankinInterpolation.lean  sha256 04c94d48e8104fb0477ded67cbfda5af78d0b12e2189ff01f01cc36b259dd6b1
+RainbowFour/RankinNorm.lean  sha256 a286785cd011a3f9852263d02f408a5743c11cef34a1d7032e0725af056bc3ba
+RainbowFour/RankinShell.lean  sha256 183b0e1f9833adfa92641aa2875b58d214c970b72305c590a86553500fcfff84
+RainbowFour/RankinDyadic.lean  sha256 2e2cee991bfec07ddf3e6345b7c43619d8b04404864749cc0683c279b8180736
+RainbowFour/RankinBound.lean  sha256 ac3094069f00bcde88d5bd2b3fa37ffd9461f74cffde53585808d51a009a807f
+RainbowFour/RankinPattern.lean  sha256 31f343f37907b808d3da76719e2676f048a7d9613596ba018ad1d2e7cefb5186
+RainbowFour/RankinGraph.lean  sha256 9896a1d631b00d289212e1e754eae36994f13e240ca9f31cc9a738e2e4d08ae3
+RainbowFour.lean  sha256 d4075f570bb3eee8bee6f83c7ff4514bbd5c335ce53b0a747d18e7669b4975dc
+Audit.lean  sha256 1fbf5f22d0fc842a4b63ad14a603a341ecd44f2614801903046f3a6f81ead200
+'RainbowFour.aw_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.lt_aw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Separated.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Segment.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.spider_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.product_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.main_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.vertex_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.binary_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.binary_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.binary_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.sphere_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.carry_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Segment.sphere_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Segment.near_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.product_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.elementary_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.line_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.extra_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.product_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.vanishing_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.exponent_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.beats_every_smaller_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.five_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Star.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.a_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Clean.le_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.B_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.B_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.amplification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.comparison_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Restriction.avoids_on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Restriction.cast_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Restriction.pos_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Restriction.mark_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Restriction.Hit.label_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Restriction.isolated_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Restriction.isolated_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Restriction.slopes_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Restriction.maps_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Restriction.rival_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Restriction.per_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Restriction.per_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Restriction.double_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Restriction.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Restriction.frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Restriction.level_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Restriction.interval_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.punctured_line_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.comparison_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Witness.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Witness.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Witness.triple' depends on axioms: [propext, Quot.sound]
+'RainbowFour.Witness.from64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Witness.lower64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Restriction.in_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Restriction.double_count_of_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Restriction.level_bound_of_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Restriction.interval_of_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.le_Bk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.Bk_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.Bk_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.base_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.tracks_of_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.Tracks.terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.punctured_of_tracks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.two_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.term_step' depends on axioms: [propext]
+'RainbowFour.General.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.lift_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.isolated_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.term_injective' depends on axioms: [propext]
+'RainbowFour.General.avoiding_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.private_colours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.Bk_le_Wk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.comparison_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.mod_of_gap' depends on axioms: [propext, Quot.sound]
+'RainbowFour.General.Steps.chain' depends on axioms: [propext, Quot.sound]
+'RainbowFour.General.Steps.span' depends on axioms: [propext, Quot.sound]
+'RainbowFour.General.Steps.punctured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.awK_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.lt_awK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.avoid_on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.line_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.cover_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.private_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.window_of_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.Window.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.Window.one_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.Window.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.spider_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.spider_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.clean_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.four_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.four_rainbow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.four_aw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.Corridor.forward' depends on axioms: [propext, Quot.sound]
+'RainbowFour.General.Corridor.trapped' depends on axioms: [propext, Quot.sound]
+'RainbowFour.General.Corridor.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.Corridor.local_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.Corridor.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.Corridor.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.Corridor.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.Bk_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.Corridor.product_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.path_cover_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.General.subdivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.no_sum_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.no_negative_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.energy_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.cost_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.head_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.weighted_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.Profile.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.Profile.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.Profile.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.Profile.end_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.Profile.score_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.Profile.step_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.Profile.bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.grid_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.grid_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.mass_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.mass_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.exists_rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.hit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.different_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.orbit_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.orbit_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.average_free_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.A_le_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.shell_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.shell_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.finite_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.theta_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.coefficient_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.optimized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.average_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.eventually_improved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Torus.eventually_2751' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.clear_denominators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.clear_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.vector_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.relation_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.constant_of_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.singleton_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.interpolate_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.lift_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.lift_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.radial_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.radial_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.radial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.flat_from_radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.largest_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.translated_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.density_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.radius_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.choose_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.combine_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.loss_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.nodes_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.avoid_punctured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.exponent_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.punctured_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.interval_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.spider_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RainbowFour.Rankin.corridor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Rebuilt all modules with warnings as errors and audited 189 declarations.

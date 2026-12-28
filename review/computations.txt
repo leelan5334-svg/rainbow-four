@@ -1,0 +1,142 @@
+[RFearly]
+Exact finite searches. Four-sets from independent BFS. Lower witnesses checked separately.
+Two orders for each upper bound, plus a positive control with aw-1 colours.
+L   order   four_sets   aw   full_rep_tuples   reversed_tuples   propagation_nodes   all_prefix_counts
+ 1      10          80    5                 0                 0                   0   [1, 6, 21, 19, 0]
+ 2      18         796    5                16                21                  16   [1, 14, 105, 199, 16]
+ 3      26        2664    6                 8                 9                   8   [1, 21, 231, 798, 348, 8]
+ 4      34        5768    6               334               419                 334   [1, 29, 435, 2245, 2690, 334]
+ 5      42       10024    7               203               337                 203   [1, 36, 666, 4794, 11518, 5228, 203]
+ 6      50       15508    8                16                60                  16   [1, 43, 946, 8801, 32617, 33404, 4947, 16]
+ 7      58       22276    8              5292              6010                5292   [1, 51, 1326, 15300, 78376, 142259, 63228, 5292]
+ 8      66       30148    9              2860              4014                2860   [1, 58, 1711, 23565, 155700, 423150, 383076, 81560, 2860]
+ 9      74       39296   10               540              1234                 540   [1, 65, 2145, 34372, 279397, 1032200, 1502236, 692033, 60796, 540]
+10      82       49680   10             53771             76161               53771   [1, 73, 2701, 49800, 485744, 2314284, 4813016, 3842656, 892493, 53771]
+11      90       61216   11             28729             31099               28729   [1, 80, 3240, 67151, 762862, 4498391, 12711114, 15826536, 7429758, 958390, 28729]
+12      98       73980   12              8860              8856                8860   [1, 87, 3828, 88121, 1142723, 8006544, 28541478, 48691209, 35745597, 9471187, 618175, 8860]
+PASS. No colouring with exactly aw colours avoids all rainbow four-sets.
+The lower colourings have aw-1 colours. Merging colours gives lower witnesses for every smaller count.
+L=1: 5040 ordered tuples, APs by distance {1: 104, 2: 240, 3: 96}; 80 different four-sets. Published exact 4-colouring verified.
+L=1: all non-rainbow partitions by colour count {1: 1, 2: 511, 3: 9330, 4: 50}; a_1=5. Example (0, 1, 1, 1, 1, 1, 0, 0, 2, 3).
+Base 5, squared norm 5: [7, 11, 27, 35, 51, 55] contains 11, 27, 35 from 11, 19, 27, 35.
+L=4: 34 vertices, depths [1, 4], 3 colours, 0 candidate ordered tuples, 0 rainbow APs.
+L=16: 130 vertices, depths [1, 4, 13, 16], 5 colours, 12120 candidate ordered tuples, 0 rainbow APs.
+L=64: 514 vertices, depths [1, 4, 13, 16, 49, 52, 61, 64], 9 colours, 681744 candidate ordered tuples, 0 rainbow APs.
+Negative control: unscaled clean triple (1, 2, 5) gives 2 rainbow APs.
+3 arms x path P3: 237 vertices, 22392 candidates, 0 rainbow APs.
+3 arms x cycle C5: 395 vertices, 37560 candidates, 0 rainbow APs.
+3 arms x complete K4: 196 vertices, 18456 candidates, 0 rainbow APs.
+Profile: 6 polynomial intervals, 11 Bernstein coefficients.
+Exact integral of f: 13620069042690265/15585105974154624
+Minimum certified residual: 153082422836929/9740691233846640000 > 3/200000. Grid, rate and exponent checks passed.
+Grid denominator 7, dimension 2: 24 points, 219 relations, 195 nonconstant, all tests passed (summands unordered).
+Grid denominator 5, dimension 3: 47 points, 577 relations, 530 nonconstant, all tests passed (summands unordered).
+Grid denominator 4, dimension 4: 27 points, 144 relations, 117 nonconstant, all tests passed (summands unordered).
+PASS. Exact profile certificate and finite circle regressions.
+Rankin: 118 pattern-degree pairs, 232462 input tuples, 1406 lifts.
+Nonconstant lifts: 328, including 168 with repeated values.
+PASS. All translated layers were flat. The unsafe base-3 control failed to lift as expected.
+L=64: 514 vertices, 34 private colours plus one common colour.
+Private vertex IDs: [25, 43, 45, 54, 98, 102, 120, 126, 164, 186, 187, 191, 192, 219, 221, 224, 239, 241, 284, 286, 289, 304, 306, 355, 359, 373, 377, 421, 425, 426, 474, 492, 494, 503]
+Checked 6522632 ordered graph progressions, including reversals.
+Number by private vertices: {0: 5046462, 1: 1376416, 2: 99754}
+PASS. Every progression has at most two private vertices, so a_64 >= 36.
+Finite checks of the extension theorem. Unrestricted upper bounds are read from earlier runs.
+Columns: L, graph four-sets, safe triples, lost after one step, private witness size, a(L).
+ 1      80       0    0   2   5
+ 2     796      48   24   3   5
+ 3    2664     368   24   4   6
+ 4    5768    1312   24   4   6
+ 5   10024    3416   24   5   7
+ 6   15508    7112   48   6   8
+ 7   22276   12592   48   6   8
+ 8   30148   20960   72   7   9
+ 9   39296   32256   72   8  10
+10   49680   47024   96   8  10
+11   61216   65912   96   9  11
+12   73980   89472  120  10  12
+13   88028  117936  120  10  12
+14  103180  152312  144  10  12
+15  119608  192640  144  11  13
+16  137272  239520  168  12  14
+17  156088  293664  168  12  14
+18  176132  355576  192  13  15
+19  197460  425416  192  14  16
+20  219892  504216  216  14  16
+Safe triples 2561752. All 1992 failing triples match the formula.
+Tested 19920 forced colour cases on the new positions.
+PASS. Each witness at lengths 2 through 20 reaches the previously certified threshold minus one.
+The graph at length 21 is used only to check extension. Its threshold was not searched here.
+
+[RFwindows]
+BFS checked against the explicit tree-product metric. Each upper search uses two vertex orders.
+Private IDs use 2 + 8*(depth-1) + 4*layer + arm. For contracted tails replace 2 by 1 and use relative depth.
+certify.py  sha256 96f126af6b75ad22b15a32d678f135bc616d112b5c2690ab1ec772acc60b9a56
+windows.py  sha256 17fc775e9a2ee36d2d74f45ec6f632b4ac6c2f2ab3f2a2695c761887c0721c42
+window.c  sha256 01b45b1429085e8db8183893aead187a32f4a75817db13f0aaafd8303ffc54b6
+small_exact.py  sha256 80ee988d5a387781e025c4e37b03903c77c31cee28b11ef70a335acd41eb1129
+check_graph.py  sha256 bb2da7ca5b4931989e57a9563168a8183dfbbbd19ebf2292d24d2cf23bad5746
+Tail  1  edges     40  K= 3  upper nodes 43,38
+  lower 1=1,2=2,5=3,6=3,7=3,8=3
+Tail  2  edges    676  K= 3  upper nodes 255,231
+  lower 1=1,2=2,3=2,4=2,5=3,6=2,7=2,8=2,10=2,11=2,12=2,14=2,15=2,16=2
+Tail  3  edges   2168  K= 4  upper nodes 1132,1106
+  lower 1=1,5=2,18=3,22=4
+Tail  4  edges   4540  K= 5  upper nodes 6511,6275
+  lower 1=1,2=1,3=1,4=1,5=1,6=1,7=1,8=1,9=2,10=1,11=1,12=1,13=1,14=3,15=1,16=1,17=1,18=1,19=1,20=1,21=1,22=1,23=1,24=1,25=1,26=1,27=4,28=1,29=1,30=1,31=5,32=1
+Tail  5  edges   7824  K= 6  upper nodes 32536,32175
+  lower 1=1,5=2,18=3,22=4,33=5,37=6
+Tail  6  edges  12020  K= 7  upper nodes 159698,160978
+  lower 1=1,2=1,3=1,4=1,5=1,6=1,7=1,8=1,9=2,10=1,11=1,12=1,13=1,14=3,15=1,16=1,17=1,18=1,19=1,20=1,21=1,22=1,23=1,24=1,25=1,26=1,27=4,28=1,29=1,30=1,31=5,32=1,33=1,34=1,35=1,36=1,37=1,38=1,39=1,40=1,41=1,42=1,43=1,44=6,45=1,46=1,47=1,48=7
+Tail  7  edges  17128  K= 8  upper nodes 788639,813751
+  lower 1=1,5=2,18=3,22=4,33=5,37=6,50=7,54=8
+Tail  8  edges  23148  K= 8  upper nodes 4852189,4881365
+  lower 1=1,5=2,18=3,22=4,33=5,37=6,50=7,54=8
+Tail  9  edges  30080  K=10  upper nodes 68,61
+  lower 1=1,5=2,18=3,22=4,33=5,37=6,50=7,54=8,67=9,71=10
+Tail 10  edges  37916  K=10  upper nodes 215262,186889
+  lower 1=1,5=2,18=3,22=4,33=5,37=6,50=7,54=8,67=9,71=10
+Tail 11  edges  46672  K=12  upper nodes 68,61
+  lower 1=1,5=2,18=3,22=4,33=5,37=6,50=7,54=8,67=9,71=10,84=11,88=12
+Tail 12  edges  56332  K=12  upper nodes 146087,125005
+  lower 1=1,5=2,18=3,22=4,33=5,37=6,50=7,54=8,67=9,71=10,84=11,88=12
+Tail 13  edges  66904  K=14  upper nodes 68,61
+  lower 1=1,5=2,18=3,22=4,33=5,37=6,50=7,54=8,67=9,71=10,84=11,88=12,99=13,103=14
+Tail 14  edges  78388  K=14  upper nodes 59747,53140
+  lower 1=1,5=2,18=3,22=4,33=5,37=6,50=7,54=8,67=9,71=10,84=11,88=12,99=13,103=14
+32 private marks in X_62. All 29,760 ordered triples passed the two BFS sphere tests.
+K(t) = 2 ceil(t/2) for 7 <= t <= 32. Upper recurrence via widths 7 through 14.
+Full 13  edges  88028  upper=12  nodes 968125,1116831
+  lower=11, private IDs 10,18,38,46,63,72,81,89,95,104, split-at-hub rainbow sets 21
+Full 14  edges 103180  upper=12  nodes 6876913,7855940
+  lower=11, private IDs 10,18,38,46,63,72,81,89,95,104, split-at-hub rainbow sets 21
+Full 15  edges 119608  upper=13  nodes 7870818,9053087
+  lower=12, private IDs 18,26,46,54,71,80,88,97,105,111,119, split-at-hub rainbow sets 23
+Full 16  edges 137272  upper=14  nodes 6261277,7110343
+  lower=13, private IDs 18,26,46,54,71,80,88,97,105,111,119,128, split-at-hub rainbow sets 24
+Full 17  edges 156088  upper=14  nodes 54058986,60551685
+  lower=13, private IDs 18,26,46,54,71,80,88,97,105,111,119,128, split-at-hub rainbow sets 24
+PASS. Exact values for lengths 13 through 17 are 12,12,13,14,14.
+L=18, order=1, edges=176132, upper tested=15, exists=False, lower=15, nodes=50697083, ranks=[0, 1, 10, 180, 2215, 16294, 113982, 250180, 1242698, 3641417, 6897263, 10134123, 10292269, 13522508, 3987395, 298274, 298274].
+L=18, order=2, edges=176132, upper tested=15, exists=False, lower=15, nodes=57508671, ranks=[0, 1, 10, 180, 2260, 17318, 124351, 287354, 1440579, 4257632, 8104936, 11967191, 12103270, 14048045, 4496038, 329753, 329753].
+L=19, order=1, edges=197460, upper tested=16, exists=False, lower=16, nodes=45051028, ranks=[0, 1, 11, 220, 3052, 26556, 123893, 577814, 772114, 2752293, 6064042, 8920462, 9617756, 7767199, 7134088, 1291527, 0, 0].
+L=19, order=2, edges=197460, upper tested=16, exists=False, lower=16, nodes=51507948, ranks=[0, 1, 11, 220, 3107, 28022, 136101, 648144, 904884, 3233222, 7159887, 10590246, 11346293, 8964846, 7039841, 1453123, 0, 0].
+L=20, order=1, edges=219892, upper tested=16, exists=False, lower=16, nodes=367526191, ranks=[0, 1, 11, 220, 3052, 26556, 123893, 1029335, 2415587, 10634220, 28856895, 50616832, 70249547, 70606835, 93118683, 33343742, 3250391, 3250391].
+L=20, order=2, edges=219892, upper tested=16, exists=False, lower=16, nodes=410363657, ranks=[0, 1, 11, 220, 3107, 28022, 136101, 1145643, 2772862, 12279448, 33612036, 59381750, 81858947, 81480262, 93378646, 37166879, 3559861, 3559861].
+
+[RainbowPDF]
+Rainbow progressions on intervals and subdivided graphs
+  punctured-progressions.pdf   sha256 0a274f5180547cd744f26b9569df1e48d47bcb7c062cfb8b87ee312ab16119be
+  8 页，19774 个字符，最小文字页边距 26.5 pt。
+  41 个内部跳转，6 个外链框，46 个命名目标。
+  嵌入字体资源 17 项。标准字体资源 无。
+树乘积图的彩虹四项
+  RainbowFour.pdf   sha256 21d5900376256c343d7bc8f97356648e245f1e04d39e4ef758b71e59db95ae05
+  12 页，9415 个字符，最小文字页边距 26.8 pt。
+  0 个内部跳转，5 个外链框，0 个命名目标。
+  嵌入字体资源 9 项。标准字体资源 Helvetica。
+A finite construction for sets avoiding averages of three integers
+  ternary-averages.pdf   sha256 b7cf25ae1edff4c0ed05f16a6c7ec8c59e0851b140c65fefbbdc688526bb640e
+  5 页，10469 个字符，最小文字页边距 26.5 pt。
+  27 个内部跳转，6 个外链框，31 个命名目标。
+  嵌入字体资源 18 项。标准字体资源 无。
