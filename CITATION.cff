@@ -1,0 +1,7 @@
+cff-version: "1.2.0"
+message: "Please credit rainbow-four, link to https://github.com/leelan5334-svg/rainbow-four and indicate whether you made changes. See ATTRIBUTION.md for examples."
+type: "software"
+title: "树乘积图的彩虹四项 (rainbow-four)"
+authors: [{"name": "rainbow-four"}]
+repository-code: "https://github.com/leelan5334-svg/rainbow-four"
+url: "https://github.com/leelan5334-svg/rainbow-four"
